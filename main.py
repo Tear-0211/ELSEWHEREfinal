@@ -85,7 +85,7 @@ class Game:
 
 # 创建游戏实例
 game = Game()
-function.init_audio(game)
+function.init_bgm(game)
 scenes = data.load() #读取csv剧情
 current_index = 0 #当前剧情行数
 current_page = "menu" #记录当前显示的是主菜单还是游戏
@@ -223,7 +223,7 @@ def current_scene(redraw=False):
                     chase(12)
                 if game.countdown_count is not None:
                     show_countdown(game.countdown_count)
-    function.update_audio(game, current_page, current_index)
+    function.update_bgm(game, current_page, current_index)
 
 
 
@@ -241,7 +241,7 @@ def next_scene(event):
         current_index += 1 #直接跳转到下一个画面
     elif next_value.startswith("end_"): #用string的方法
         current_page = "end"
-        function.update_audio(game, current_page, current_index)
+        function.update_bgm(game, current_page, current_index)
         function.show_end(game, next_value)
         return
     else:
@@ -357,7 +357,7 @@ def click_buttons(event):
 def show_menu():
     global button_items    
     button_items = function.show_menu(game)
-    function.update_audio(game, current_page, current_index)
+    function.update_bgm(game, current_page, current_index)
 
 
 def start_game():

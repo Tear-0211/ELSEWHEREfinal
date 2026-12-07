@@ -95,12 +95,12 @@ hint = "Click to return to menu"
 
 
 
-music_data = {
-    "menu": [],
-    "main": [],
-    "chase": [],
-    "rule": [(104, 116), (276, 322), 491]
-}
+#bgm_data = {
+    #"menu": [],
+    #"main": [],
+   # "chase": [],
+   # "rule": [(104, 116), (276, 322), 491]
+#}
 # 音效对应的剧情 Index
 sound_data = {
     "bell": [15, 67, 123, 274, 347, 391, 428],
