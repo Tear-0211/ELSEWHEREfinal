@@ -1,0 +1,25 @@
+﻿Action,Chinese,English,Next
+choice_letter,A. 读信,Read the letter,3
+choice_letter,B. 无视，直接睡觉,Ignore it and sleep,449
+choice_outside,进入酒店,Enter the hotel,19
+choice_outside,暂时不进去，去附近看看,Stay outside and look around,452
+choice_talk,问问韩以：我们以前是否见过？,Ask Han Yi if we have met before,469
+choice_talk,询问阮倾：他对酒店了解多少？,Ask Ruan Qing what he knows about the hotel,473
+choice_talk,询问 Line：他在记录什么？,Ask Line what he is recording,477
+choice_rest,听从 VII 的要求，回自己的房间,Follow VII's instructions and return to my room,150
+choice_rest,留在休息室，拒绝离开,Stay in the lounge and refuse to leave,642
+choice_rest,假装离开，再偷偷回来调查,"Pretend to leave, then sneak back to investigate",481
+choice_rule01,留在房间里，不去查看,Stay in the room and do not investigate,165
+choice_rule01,打开房门，查看走廊,Open the door and check the hallway,656
+choice_rule10,不去清点人数，继续入座,Do not count the guests; take my seat,279
+choice_rule10,悄悄数一数在场的人,Quietly count everyone present,491
+choice_rule12,移开视线，继续用餐,Look away and continue eating,318
+choice_rule12,查看监控画面,Check the surveillance monitor,661
+choice_vote,把自己的名字写进信封,Write my own name in the envelope,558
+choice_vote,把 Line 的名字写进信封,Write Line's name in the envelope,585
+choice_vote,拒绝投票,Refuse to vote,612
+choice_escape,冲上楼梯,Run up the stairs,489
+choice_escape,躲进旁边的房间,Hide in the nearby room,650
+choice_escape,转身跑回休息室,Run back to the lounge,650
+choice_true,保留所有记忆，让他们不再被遗忘,Keep all the memories so they will never be forgotten,666
+choice_true,抹去所有记忆，让所有人真正离开,Erase all the memories so everyone can truly leave,676
