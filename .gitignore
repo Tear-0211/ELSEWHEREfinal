@@ -1,0 +1,13 @@
+# Python cache and environments
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Personal saves and editor files
+saves/
+.vscode/
+.idea/
+*.swp
+*~
+.DS_Store

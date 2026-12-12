@@ -54,8 +54,8 @@ if __name__ == "__main__":
     print("选择总数：", len(choices))
     print("第一个选择：", choices[0])
     talk_choices = get_choices(choices, "choice_talk")
-    print("choice_talk的选项数量：", len(talk_choices))
-    print("choice_talk的全部选项：", talk_choices)
+    print("选项数量：", len(talk_choices))
+    print("全部选项：", talk_choices)
 
 #--探索物品数据--
 # (物品名称, 点击区域, 中文描述, 英文描述)

@@ -58,8 +58,8 @@ def create_click_area(game, x, y, width, height):#因为我们不仅需要透明
 
 
 def hit_area(game, item, event):
-    x1, y1, x2, y2 = game.canvas.coords(item)
-    return x1 <= event.x <= x2 and y1 <= event.y <= y2
+    x1, y1, x2, y2 = game.canvas.coords(item) #检测需要检测的canvas对象的透明框的四个边界坐标
+    return x1 <= event.x <= x2 and y1 <= event.y <= y2 #判断是否在矩形内部
 
 
 def show_character(game, character):
@@ -130,39 +130,11 @@ def show_dialogue(game, name, chinese, english, box,explore=False,rule=False):
         chinese_color="white"
         english_color="#B8B8B8"
 
-
-    name_item = game.canvas.create_text(name_x, name_y,text=name,fill="white",font=("Unifont", int(16 * game.scale)),anchor="nw",tags=tag) #姓名
+    game.canvas.create_text(name_x, name_y,text=name,fill="white",font=("Unifont", int(16 * game.scale)),anchor="nw",tags=tag) #姓名
     chinese_size = max(1, int(17 * game.scale))
     english_size = max(1, int(16 * game.scale))
-    chinese_item = game.canvas.create_text(chinese_x, chinese_y,text=chinese,fill=chinese_color,font=("Unifont", chinese_size),width=int(870 * game.scale),anchor="nw",justify="left",tags=tag)#中文
-    english_item = game.canvas.create_text(english_x, english_y,text=english,fill=english_color,font=("Unifont", english_size),width=int(870 * game.scale),anchor="nw",justify="left",tags=tag)#英文
-
-    gap = max(2, int(5 * game.scale))
-    top = game.canvas.bbox(name_item)[3] + gap if name else y + gap
-    bottom = y + int(box_height * game.scale) - gap
-    chinese_top = max(chinese_y, top)
-    while chinese or english:
-        game.canvas.coords(chinese_item, chinese_x, chinese_top)
-        chinese_bottom = game.canvas.bbox(chinese_item)[3] if chinese else top
-        english_top = max(english_y, chinese_bottom + gap) if chinese else max(english_y, top)
-        game.canvas.coords(english_item, english_x, english_top)
-        text_bottom = game.canvas.bbox(english_item)[3] if english else chinese_bottom
-        if text_bottom > bottom and english:
-            english_top = chinese_bottom + gap if chinese else top
-            game.canvas.coords(english_item, english_x, english_top)
-            text_bottom = game.canvas.bbox(english_item)[3]
-        shift = min(max(0, text_bottom - bottom), chinese_top - top) if chinese else 0
-        if shift:
-            game.canvas.move(chinese_item, 0, -shift)
-            game.canvas.move(english_item, 0, -shift)
-        if text_bottom - shift <= bottom or max(chinese_size, english_size) == 1:
-            break
-        # 只有在对白框装不下时才缩小字号。
-        chinese_size = max(1, chinese_size - 1)
-        english_size = max(1, english_size - 1)
-        game.canvas.itemconfigure(chinese_item, font=("Unifont", chinese_size))
-        game.canvas.itemconfigure(english_item, font=("Unifont", english_size))
-
+    game.canvas.create_text(chinese_x, chinese_y,text=chinese,fill=chinese_color,font=("Unifont", chinese_size),width=int(870 * game.scale),anchor="nw",justify="left",tags=tag)#中文
+    game.canvas.create_text(english_x, english_y,text=english,fill=english_color,font=("Unifont", english_size),width=int(870 * game.scale),anchor="nw",justify="left",tags=tag)#英文
 
 def show_game(game, bg, character, name, chinese, english, box): #场景统一显示的函数
     show_background(game, bg) #显示背景
@@ -221,9 +193,10 @@ def show_button(game, current_page):
         game.gameButtons = button_images
     return button_items
 
-
 def show_help(game):
     show_background(game, "help_page", menu_position, ".png")
+def show_setting(game):
+    show_background(game, "setting", menu_position, ".png")
 
 def show_save_load(game, page):
     show_background(game, "save_load", menu_position, ".png")
@@ -261,7 +234,6 @@ def show_save_load(game, page):
     game.canvas.create_text(x, y, text="BACK / 返回", fill="#B8B8B8",
                             font=("Unifont", int(17 * game.scale)))
 
-
 def show_explore(game, bg, redraw=False):
     show_background(game, bg)
     items = data.explore_data[bg]
@@ -274,8 +246,6 @@ def show_explore(game, bg, redraw=False):
         x, y, width, height = position
         item = create_click_area(game, x, y, width, height)
         game.explore_items[name] = item #创建透明点击区域，保存对应关系，玩家点击，反过来就可以识别物品
-
-
 
 def show_choices(game, choices,deleteall=True,top=None): #传进来的choices是一个二维列表
     if deleteall:
@@ -319,11 +289,9 @@ def show_choices(game, choices,deleteall=True,top=None): #传进来的choices是
         game.choice_buttons[english_text] = next_value
         i += 1
 
-
 def show_run_choice(game):
     run_choice = [("choice_vote", "RUN   逃跑", "RUN", 492)]
     show_choices(game, run_choice, False,85)
-
 
 def show_end(game, ending):
     game.ending = ending
@@ -338,11 +306,6 @@ def show_end(game, ending):
     game.canvas.create_text(x, y,text=subtitle,fill="#A0A0A0",font=("Unifont", int(20 * game.scale)))
     x, y = game.resize_position(500, 500)
     game.canvas.create_text(x, y, text=data.hint, fill="#6E6E6E",font=("Unifont", int(14 * game.scale)))
-
-
-
-
-
 
 # 初始化音频
 def init_bgm(game):

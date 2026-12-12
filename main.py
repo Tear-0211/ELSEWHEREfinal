@@ -33,10 +33,10 @@ class Game:
         self.chase = False
         self.chase_success = None
         self.clicks = 0
-        self.countdown_job = None
+        self.countdown= None
         self.countdown_count = None
-        self.vote_job = None
-        self.run_visible = False
+        self.vote = None
+        self.show_run= False
         self.update()#游戏开始先执行一次，变化需要更新，如对话框切换文字，人物移动，追逐战中检查点击
 
    
@@ -66,6 +66,8 @@ class Game:
                 function.show_save_load(self, current_page)
             elif current_page == "end":
                 function.show_end(self, self.ending) #重新刷新显示end
+            elif current_page == "setting":
+                function.show_setting(self)
 
     def resize_value(self, value): #根据当前缩放比例调整尺寸,value是要缩放的原始数值
         return value * self.scale
@@ -123,21 +125,21 @@ def load_game(s): #获取了存档编号
     current_index = index
     return True
 
-def stop_scene_timers():
-    if game.countdown_job is not None:
-        game.window.after_cancel(game.countdown_job)
-        game.countdown_job = None
-    if game.vote_job is not None:
-        game.window.after_cancel(game.vote_job)
-        game.vote_job = None
+def stop_timers():
+    if game.countdown is not None:
+        game.window.after_cancel(game.countdown)
+        game.countdown = None
+    if game.vote is not None:
+        game.window.after_cancel(game.vote)
+        game.vote = None
     game.countdown_count = None
-    game.run_visible = False
+    game.show_run = False
 
 
 def show_run_choice():
-    game.vote_job = None
+    game.vote = None
     if current_page == "game" and scenes[current_index][9] == "choice_vote":
-        game.run_visible = True
+        game.show_run = True
         function.show_run_choice(game)
 
 
@@ -152,7 +154,7 @@ def finish_countdown(index):
 
 def countdown(count, fail, success=None):
 
-    game.countdown_job = None
+    game.countdown = None
     game.countdown_count = count
     game.chase_success = success
     game.canvas.delete("countdown")
@@ -166,7 +168,7 @@ def countdown(count, fail, success=None):
         return
 
     show_countdown(count)
-    game.countdown_job = game.window.after(1000, countdown, count - 1, fail, success)
+    game.countdown = game.window.after(1000, countdown, count - 1, fail, success)
 
 
 def show_countdown(count):
@@ -183,7 +185,7 @@ def chase(target):
 def current_scene(redraw=False):
     global button_items ,current_page
     if not redraw:
-        stop_scene_timers()
+        stop_timers()
         game.choice_buttons.clear()
     scene, bg, character, name, chinese, english, route, box, next,action = scenes[current_index] #获取当前行剧情数据
     if route == "explore" and bg in data.explore_data:
@@ -203,8 +205,8 @@ def current_scene(redraw=False):
 
             if action == "choice_vote":
                 if not redraw:
-                    game.vote_job = game.window.after(3000, show_run_choice)
-                elif game.run_visible:
+                    game.vote = game.window.after(3000, show_run_choice)
+                elif game.show_run:
                     function.show_run_choice(game)
             if action == "choice_escape" and not redraw:
                 countdown(4,650)
@@ -283,14 +285,15 @@ def click_buttons(event):
                     current_page = "load"    
                     function.show_save_load(game, "load")
                 elif id == 3:
-                    pass #之后实现设置
+                    current_page = "setting"
+                    function.show_setting(game)
                 elif id == 4:
                     game.window.destroy() #关闭游戏
                 return
     elif current_page == "game":
         for id, item in button_items.items():            
             if item in current_items:                
-                stop_scene_timers()
+                stop_timers()
                 if id == 1:                    
                     game.save_return = "game"
                     current_page = "save"    
@@ -351,6 +354,8 @@ def click_buttons(event):
     elif current_page == "help": #这样就是任意点击就返回比较方便
         current_page = "game"
         current_scene() #重新显示当前正在显示的剧情场景
+    elif current_page == "setting":
+        back_menu()
     elif current_page == "end":
         back_menu()
 
